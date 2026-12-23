@@ -1,0 +1,17 @@
+# Dependencies and Astro output
+node_modules/
+.astro/
+dist/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+
+# Local tools and logs
+.DS_Store
+.vscode/
+*.log
