@@ -1,24 +1,41 @@
 # Rohith Roshan Murali
 
-Personal academic website for research in AI for Earth and Environmental Systems.
+Why does an environmental model work well in one place and struggle in another?
 
-The site currently contains a temporary verification page. The planned publishing
-address is https://rohithroshanmurali.github.io/. Deployment is not configured.
+My academic website explores this question through hydrology and Earth observation.
+[HydroShift-US](src/content/studies/hydroshift-us.md) compares two rainfall
+datasets for next-day streamflow prediction in catchments held out of model
+development. [FloodShift](src/content/studies/floodshift.md) is an ongoing study
+of satellite flood mapping across events.
 
-## Local development
+The site also covers my wastewater analysis, publications, research background
+and contact details. The landscape illustrations are conceptual.
 
-The project uses Astro 7.5.3 with static output and npm. Research entries will
-use Markdown, with custom CSS and small JavaScript modules where needed.
+## Edit the site
 
-Tested with Node.js 26.15.1 and npm 11.21.3. From the repository root, run
-`npm ci` on a fresh checkout to install the versions in `package-lock.json`.
-For an existing installation, start the development server with:
+| Page or feature | Source |
+| --- | --- |
+| Home | [index.astro](src/pages/index.astro) |
+| Research overview, wastewater and publications | [research/index.astro](src/pages/research/index.astro) |
+| Project pages | [Markdown studies](src/content/studies/) and [project template](src/pages/research/%5Bstudy%5D.astro) |
+| Project list and review DOI | [studies.ts](src/content/studies.ts) |
+| About, research journey and contact | [about.astro](src/pages/about.astro) |
+| Shared layout and styling | [Layouts](src/layouts/) and [CSS](src/styles/) |
+| Illustrations | [Image component](src/components/Illustration.astro) and [WebP files](public/images/journal/) |
+
+When updating a study, check its summaries on Home, Research and About too.
+
+## Run locally
+
+The site uses Astro 7.5.3 and static HTML. Tested with Node.js 26.15.1
+and npm 11.21.3. From a fresh checkout, run these commands at the project root.
 
 ```sh
+npm ci
 npm run dev
 ```
 
-Open the local URL printed in Terminal. Press Control+C to stop the server.
+Open the local address printed in Terminal. Press Control+C to stop the server.
 
 ## Build and preview
 
@@ -27,28 +44,12 @@ npm run build
 npm run preview
 ```
 
-The build writes static files to `dist/`. Preview serves that build locally.
-Rebuild after editing the source to refresh the preview.
+The build generates five pages and their assets in `dist/`. Rebuild after
+editing the source to refresh the preview. These commands run locally.
 
-## Project structure
+## Before publishing
 
-| Path | Purpose |
-| --- | --- |
-| `src/pages/` | Website routes, currently only the verification page |
-| `src/components/` and `src/layouts/` | Reusable elements and page layouts |
-| `src/content/research/` | Future Markdown research entries |
-| `src/assets/illustrations/` | Artwork imported by the site |
-| `src/assets/research/` | Approved scientific figures |
-| `src/assets/profile/` | Profile images |
-| `src/styles/` | Custom CSS |
-| `public/documents/` and `public/images/` | Public files served unchanged |
-| `docs/` | Public project documentation |
-| `.github/workflows/` | Future automation |
-
-Git omits empty folders. Create them as needed on a fresh checkout.
-
-## Publication checks
-
-Keep private notes, unpublished research and credentials outside this repository.
-Astro copies all files in `public/` into the build, even when no page links to them.
-Review the outstanding dependency advisories with `npm audit` before deployment.
+Check all five routes, navigation, contact details and the publication link.
+Review dependency advisories with `npm audit`. Keep credentials, private notes
+and unpublished data outside the repository. Astro copies everything in
+`public/` into the build, including files no page links to.

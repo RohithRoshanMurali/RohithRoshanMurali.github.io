@@ -1,0 +1,36 @@
+---
+import '../styles/site.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const current = (href: string) => Astro.url.pathname === href ? 'page' : undefined;
+const navigation = [
+  { href: '/research/', label: 'Research' },
+  { href: '/about/', label: 'About' },
+  { href: '/about/#contact', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="name" href="/" aria-label="Rohith Roshan Murali, Home">Rohith Roshan Murali</a>
+      <nav aria-label="Primary">
+        {navigation.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <nav aria-label="Footer">
+        <a href="/" aria-current={current('/')}>Home</a>
+        {navigation.map(({ href, label }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+      </nav>
+    </footer>
+  </body>
+</html>

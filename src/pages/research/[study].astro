@@ -1,0 +1,27 @@
+---
+import Illustration from '../../components/Illustration.astro';
+import Site from '../../layouts/Site.astro';
+import { studies } from '../../content/studies';
+import '../../styles/research.css';
+
+export function getStaticPaths() {
+  return studies.map((study, i) => ({
+    params: { study: study.slug },
+    props: { study, other: studies[1 - i] },
+  }));
+}
+const { study: { slug, name, subject, status, overview, Content }, other } = Astro.props;
+---
+<Site title={`${name} | ${subject} | Rohith Roshan Murali`} description={overview}>
+  <article class="portfolio">
+    <a href="/research/">Back to Research</a>
+    <p class="discipline">{status}</p>
+    <h1>{name} <span>{subject}</span></h1>
+    <Illustration placement="concept" scene={slug === 'hydroshift-us' ? 'rain' : 'radar'} />
+    <Content />
+    <nav aria-label="Related research">
+      <a href={`/research/${other.slug}/`}>{other.name} · {other.subject}</a>
+      <a href="/research/">All research</a>
+    </nav>
+  </article>
+</Site>

@@ -1,0 +1,70 @@
+---
+import Illustration from '../components/Illustration.astro';
+import Site from '../layouts/Site.astro';
+import '../styles/research.css';
+---
+<Site title="About | Rohith Roshan Murali"
+  description="My path from river sampling at IIT Hyderabad to testing environmental models across cities and catchments, and the questions I want to study in a PhD.">
+  <div class="portfolio">
+    <h1>About me</h1>
+    <p class="lead">I’m Rohith Roshan Murali. I study how well environmental models work in places they haven’t seen before.</p>
+    <p>My work focuses on river flow and satellite flood mapping. If a model works well on most days, how much would I trust it when the river rises?</p>
+
+    <section>
+      <h2>Education and experience</h2>
+      <p>I studied Civil Engineering at NIT Tiruchirappalli from 2016 to 2021 for my B.Tech. I went on to study Environmental Engineering at IIT Hyderabad for my M.Tech. In June 2024, I submitted my dissertation on bisphenol A in the Musi River.</p>
+      <p>As a research assistant at IIT Hyderabad’s One Health Lab, I also worked on a separate study of microplastics. I collected water samples, examined suspected particles under a microscope and mapped the results in QGIS.</p>
+      <p>As a teaching assistant at IIT Hyderabad, I helped students interpret measurements and assess uncertainty in environmental engineering and fluid mechanics labs.</p>
+    </section>
+
+    <section class="journey-notes">
+      <svg aria-hidden="true" viewBox="0 0 40 600" preserveAspectRatio="none" fill="none">
+        <path d="M24 0C-17 90 56 108 24 184S10 277 25 316 38 387 17 434 6 514 26 600" stroke="currentColor" />
+        <path d="M24 0C-13 90 61 108 29 184S15 277 30 316 43 387 22 434 11 514 26 600" stroke="currentColor" />
+      </svg>
+      <h2 id="journey" tabindex="-1">Research journey</h2>
+      <Illustration placement="journey" scene="sample" />
+      <p>My dissertation examined bisphenol A in the Musi River. How far downstream would a single sample still represent the river?</p>
+      <p>I ask a similar question about model errors. A yearly average tells me little about errors on high-flow days. If I average across cities, I lose sight of where the model struggles.</p>
+      <p>In my <a href="/research/#wastewater-amr">wastewater study</a>, I estimated the number of distinct rare resistance genes in each sample. Errors varied depending on which city I left out of model fitting. I used all cities to define rarity, so the test city still influenced what counted as rare.</p>
+      <p>In <a href="/research/hydroshift-us/">HydroShift-US</a>, I compared two rainfall datasets using historical records from catchments I kept out of model development. All three models had lower mean absolute error with Daymet overall. At high flows, I couldn’t tell which rainfall dataset worked better for XGBoost or the LSTM.</p>
+      <p>Two satellite images taken miles apart might still show the same flood. In <a href="/research/floodshift/">FloodShift</a>, I plan to hold out entire events to test whether elevation and slope help map a new flood. For now, I’m checking whether the radar images and terrain data line up.</p>
+    </section>
+
+    <section>
+      <h2>What I want to study in a PhD</h2>
+      <p class="lead">Why does an environmental model work well in one place and struggle in another?</p>
+      <p>I want to test whether accounting for how water moves through a catchment helps a model predict high flows in a new catchment. I’m also interested in how much uncertainty remains and what it means for flood decisions.</p>
+    </section>
+
+    <section>
+      <h2>Publication</h2>
+      <p>I co-authored a scoping review on antimicrobial resistance in irrigation and farming. This was separate from my wastewater analysis.</p>
+      <a href="/research/#publications">View the review citation</a>
+    </section>
+
+    <section>
+      <h2 id="contact" tabindex="-1">Contact</h2>
+      <p>I’m looking for PhD opportunities starting in 2027.</p>
+      <a href="mailto:rohithroshanmurali@gmail.com">rohithroshanmurali@gmail.com</a>
+    </section>
+  </div>
+</Site>
+
+<style>
+  p a { display: inline; }
+  .journey-notes { position: relative; }
+  svg { display: none; }
+  @media (min-width: 60em) {
+    svg {
+      display: block;
+      position: absolute;
+      left: -4rem;
+      top: 2rem;
+      height: calc(100% - 2rem);
+      width: 2.5rem;
+      color: var(--teal);
+      opacity: .55;
+    }
+  }
+</style>

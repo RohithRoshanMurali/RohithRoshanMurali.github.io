@@ -1,0 +1,56 @@
+.portfolio {
+  max-width: 65ch;
+  margin-inline: auto;
+  padding-block: clamp(1rem, 4vw, 3rem);
+}
+.portfolio h1 span, .portfolio .lead {
+  display: block;
+  font: 1.375rem/1.35 var(--serif);
+  color: var(--forest);
+  margin-top: .5rem;
+}
+.portfolio h2 {
+  font-size: 1.5rem;
+  line-height: 1.28;
+  margin-top: 1.75rem;
+}
+.portfolio p { margin-top: .85rem; }
+.portfolio nav { margin-top: 1rem; }
+.portfolio section, .portfolio article + article, article.portfolio nav {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: var(--rule);
+}
+.portfolio section h2, .portfolio .status { margin-top: 0; }
+.portfolio section > a { margin-top: .75rem; }
+.portfolio cite { font-style: normal; }
+@media (min-width: 40em) {
+  .portfolio h1 span, .portfolio .lead { font-size: 1.75rem; }
+  .portfolio h2 { font-size: 2rem; }
+  .portfolio section, .portfolio article + article, article.portfolio nav {
+    margin-top: 2rem;
+    padding-top: 2rem;
+  }
+}
+.portfolio :is(section, article, h2, nav) { clear: both; }
+.portfolio :is(section, article) > figure + :is(h2, p) { clear: none; }
+.portfolio article, .portfolio section { display: flow-root; }
+.portfolio .status + h2 { clear: none; margin-top: .5rem; }
+.portfolio article h2 a { display: inline; }
+
+/* Include the marginal sketches in the fragment focus boundary. */
+@media (min-width: 60em) {
+  .portfolio { --margin-art: clamp(0rem, 48vw - 35ch - 2rem, 10rem); }
+  .portfolio section:has(.cue):is(:target, :focus-visible) {
+    position: relative;
+    outline: none;
+  }
+  .portfolio section:has(.cue):is(:target, :focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--margin-art)) 0 0;
+    outline: 2px solid var(--clay);
+    outline-offset: 5px;
+    pointer-events: none;
+  }
+}

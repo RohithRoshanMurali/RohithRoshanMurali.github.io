@@ -1,0 +1,51 @@
+---
+import Illustration from '../../components/Illustration.astro';
+import Site from '../../layouts/Site.astro';
+import { studies, doi } from '../../content/studies';
+import '../../styles/research.css';
+---
+<Site title="Research | Rohith Roshan Murali" description="I tested models across catchments and cities. I plan to test flood mapping on new events. I also co-authored a review on antimicrobial resistance in agriculture.">
+  <div class="portfolio">
+    <h1>Research</h1>
+    <p class="lead">Why does an environmental model work well in one place and struggle in another?</p>
+    <p>For river flow, I kept whole catchments out of model development. For wastewater, I left one city at a time out of model fitting. I used samples from all cities to define rarity. For flood mapping, I plan to hold out entire events.</p>
+    <nav aria-label="On this page">
+      <a href="#studies">Streamflow and floods</a>
+      <a href="#wastewater-amr">Wastewater</a>
+      <a href="#publications">Publications</a>
+      <a href="#credits">Credits</a>
+    </nav>
+    <section id="studies" tabindex="-1" aria-label="Streamflow and floods">
+      {studies.map(({ slug, name, status, subject, overview }) => (
+        <article>
+          <Illustration placement="cue" scene={slug === 'hydroshift-us' ? 'river' : 'radar'} />
+          <p class="status" id={slug}>{status}</p>
+          <h2><a href={`/research/${slug}/`} aria-describedby={slug}>{name} · {subject}</a></h2>
+          <p>{overview}</p>
+        </article>
+      ))}
+    </section>
+    <section id="wastewater-amr" tabindex="-1">
+      <Illustration placement="cue" scene="sample" />
+      <h2>Resistance genes in wastewater</h2>
+      <p>In an independent analysis of published data from Singh and colleagues, I estimated how many distinct rare antimicrobial resistance genes appeared in each wastewater sample.</p>
+      <p>I fitted the model on three cities and tested it on the fourth, rotating through Chennai, Delhi, Kolkata and Mumbai. Errors varied by city. I defined rarity using all samples, including those from the held-out city. This limits what the comparison tells me about a wholly new city.</p>
+      <p>I used SHAP to see which inputs influenced the model’s predictions. These associations establish neither causes nor health risks.</p>
+    </section>
+    <section id="publications" tabindex="-1">
+      <h2>Publications</h2>
+      <p>I co-authored this scoping review separately from my wastewater analysis.</p>
+      <p class="lead"><cite>Deciphering the Global Emergence of Antimicrobial Resistance through Irrigation and Farm Practices: A Scoping Review</cite></p>
+      <p>Sreshtha Baidya, Rohith Roshan Murali, Nikash Naorem and Shashidhar Thatikonda</p>
+      <p><i>Water, Air, &amp; Soil Pollution</i>, volume 237, article 732. <time datetime="2026-04-01">1 April 2026</time>.</p>
+      <a href={doi}>Read the review at Springer</a>
+    </section>
+    <section id="credits" tabindex="-1">
+      <h2>Research and illustration credits</h2>
+      <p><strong>HydroShift-US.</strong> I used CAMELS-US (Newman et al., 2015 and Addor et al., 2017) for catchment characteristics, Daymet weather records and USGS streamflow. I compared Daymet rainfall with PARDIG-LR estimates aggregated by catchment (Shalev et al., 2026, arXiv:2611.13941).</p>
+      <p><strong>FloodShift.</strong> I’m checking how well the Sentinel-1 radar images and terrain layers in GEOID-Flood (Chiriaco et al., 2026, arXiv:2608.02315) line up. I plan to use them to test flood mapping on new events.</p>
+      <p><strong>Wastewater.</strong> I independently analysed data published by Singh et al. (2026) in <i>Nature Communications</i>, DOI 10.1038/s41467-026-70702-x.</p>
+      <p><strong>Illustrations.</strong> I used OpenAI image generation to create the river, rainfall, satellite and water sampling scenes on this site. These fictional scenes illustrate the research questions. They show no measured results.</p>
+    </section>
+  </div>
+</Site>

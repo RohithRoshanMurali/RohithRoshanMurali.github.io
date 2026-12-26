@@ -1,14 +1,34 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Astro setup check</title>
-  </head>
-  <body>
-    <main>
-      <h1>Astro setup check</h1>
-      <p>Temporary page for local verification.</p>
-    </main>
-  </body>
-</html>
+---
+import Illustration from '../components/Illustration.astro';
+import Site from '../layouts/Site.astro';
+import { studies, doi } from '../content/studies';
+import '../styles/home.css';
+---
+<Site title="Rohith Roshan Murali | AI for Earth and Environmental Systems"
+  description="I tested next-day river flow predictions in new catchments using historical records. I plan to test satellite flood mapping on new flood events.">
+  <div class="intro">
+    <p class="discipline">AI for Earth and Environmental Systems</p>
+    <h1>Why does an environmental model work well in one place and struggle in another?</h1>
+    <p id="about" tabindex="-1">I studied environmental engineering. My research focuses on hydrology and Earth observation.</p>
+  </div>
+  <section id="research" aria-label="Research" tabindex="-1">
+    {studies.map(({ slug, name, status, subject, summary }) => (
+      <article>
+        <h2>
+          <a href={`/research/${slug}/`} aria-labelledby={`${slug}-name ${slug}-subject`} aria-describedby={slug}>
+            <span id={`${slug}-name`}>{name}</span>
+            <span class="subject" id={`${slug}-subject`}>{subject}</span>
+            <span class="status" id={slug}>{status}</span>
+          </a>
+        </h2>
+        <p>{summary}</p>
+      </article>
+    ))}
+  </section>
+  <Illustration placement="watershed" scene="river" />
+  <div class="publication">
+    <a href={doi}>Read the scoping review on antimicrobial resistance in agriculture</a>
+    <a href="/research/#publications">View the citation</a>
+    <a href="/about/#journey">Read my research journey</a>
+  </div>
+</Site>

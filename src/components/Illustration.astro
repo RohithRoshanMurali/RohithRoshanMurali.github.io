@@ -1,0 +1,55 @@
+---
+interface Props {
+  scene: 'river' | 'rain' | 'radar' | 'sample';
+  placement: 'watershed' | 'cue' | 'concept' | 'journey';
+}
+const { scene, placement } = Astro.props;
+const concept = placement === 'concept';
+const alt = concept
+  ? scene === 'rain'
+    ? 'Rain falls over mountain streams that meet in a river.'
+    : 'A radar satellite looks down on a floodplain between hills.'
+  : '';
+const sizes = {
+  watershed: '(min-width: 60em) min(46vw, 584px), (min-width: 40em) 584px, (min-width: 22.5em) calc(100vw - 3rem), calc(100vw - 2rem)',
+  cue: '(min-width: 40em) 176px, 120px',
+  concept: '(min-width: 40em) 336px, min(90vw, 336px)',
+  journey: '(min-width: 40em) 260px, min(90vw, 260px)',
+};
+const widths = placement === 'cue' ? [192, 384] : [384, scene === 'sample' ? 576 : 768];
+const url = (width: number) => `/images/journal/${scene}-${width}.webp`;
+---
+<figure class={placement}>
+  <img src={url(widths[0])} srcset={widths.map(w => `${url(w)} ${w}w`).join(', ')}
+    sizes={sizes[placement]} width="768" height="512" alt={alt}
+    loading={placement === 'watershed' || concept ? 'eager' : 'lazy'} />
+  {concept && <figcaption>Conceptual illustration</figcaption>}
+</figure>
+
+<style>
+  figure { margin: 1.25rem auto; max-width: 100%; }
+  img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+  figcaption {
+    font: italic 1rem/1.5 var(--serif);
+    text-align: center;
+    margin-top: .5rem;
+    color: var(--clay);
+  }
+  .watershed { width: 36.5rem; margin-top: 0; }
+  .cue { width: 7.5rem; margin: 0 0 1rem; }
+  .journey { width: 16.25rem; }
+  .concept { width: 21rem; }
+  @media (min-width: 40em) {
+    .cue, .journey, .concept { float: right; margin: .25rem 0 1rem 1.5rem; }
+    .cue { width: 11rem; }
+    .concept, .journey { max-width: 43%; }
+  }
+  @media (min-width: 60em) {
+    .watershed { grid-area: 1 / 2; width: 100%; margin: 0; }
+    .cue, .journey, .concept { margin-right: calc(-1 * var(--margin-art)); }
+    .concept { max-width: 50%; }
+  }
+  @media (forced-colors: active) {
+    img { mix-blend-mode: normal; }
+  }
+</style>
